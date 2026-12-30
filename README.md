@@ -70,7 +70,7 @@ flutter build web
 
 Fourteen tests cover movement, input buffering, wrapping, growth, deterministic runs, timed play, Maze reachability, persistence, feedback, console navigation and compact layouts. Android debug and web builds have passed in development; the latest icon build is Android. Other host targets retain platform scaffolding and require their own validation. Physical-device performance and haptic/audio tuning remain release playtest work.
 
-Android release builds intentionally require independent signing configuration. Start with [android/key.properties.example](android/key.properties.example); keep signing keys and credentials outside source control. iOS/macOS builds require macOS and appropriate signing.
+Android release signing reads `E:/Developer/signingbackup/SNEK/key.properties` by default (resolved relative to the Android project). The keystore, credentials, certificate and backup notes live in that external folder. Set `SNEK_SIGNING_PROPERTIES` to use another location, including CI. Paths in `storeFile` resolve relative to the properties file. See [android/key.properties.example](android/key.properties.example) for the format; keep all real signing material outside source control. Build the signed bundle with `flutter build appbundle --release`. iOS/macOS builds require macOS and appropriate signing.
 
 ## Project structure
 

@@ -52,3 +52,10 @@ app.*.map.json
 .audio_sources/
 
 .tools/
+
+# Private signing material, even if accidentally copied into the workspace.
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx

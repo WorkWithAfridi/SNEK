@@ -6,7 +6,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val releaseSigningPropertiesFile = rootProject.file("key.properties")
+// Signing material lives outside the repository. Override for CI/other machines.
+val releaseSigningPropertiesFile = System.getenv("SNEK_SIGNING_PROPERTIES")
+    ?.let { file(it) }
+    ?: rootProject.file("../../signingbackup/SNEK/key.properties")
 val releaseSigningProperties = Properties().apply {
     if (releaseSigningPropertiesFile.isFile) {
         releaseSigningPropertiesFile.inputStream().use(::load)
@@ -19,10 +22,10 @@ val releaseSigningReady = listOf(
     releaseSigningProperties.getProperty("keyAlias"),
     releaseSigningProperties.getProperty("keyPassword"),
 ).all { !it.isNullOrBlank() } &&
-    releaseStorePath?.let { rootProject.file(it).isFile } == true
+    releaseStorePath?.let { releaseSigningPropertiesFile.parentFile.resolve(it).isFile } == true
 
 if (!releaseSigningReady && gradle.startParameter.taskNames.any { "release" in it.lowercase() }) {
-    error("Release signing is not configured. Copy android/key.properties.example to android/key.properties and set its values.")
+    error("Release signing is not configured. Configure ../../signingbackup/SNEK/key.properties or set SNEK_SIGNING_PROPERTIES to the signing properties file.")
 }
 
 android {
@@ -52,7 +55,7 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = releaseStorePath?.let { rootProject.file(it) }
+            storeFile = releaseStorePath?.let { releaseSigningPropertiesFile.parentFile.resolve(it) }
             storePassword = releaseSigningProperties.getProperty("storePassword")
             keyAlias = releaseSigningProperties.getProperty("keyAlias")
             keyPassword = releaseSigningProperties.getProperty("keyPassword")

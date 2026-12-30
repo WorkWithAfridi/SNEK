@@ -1,6 +1,8 @@
-# Copy this file to android/key.properties and fill in the values locally.
-# Never commit key.properties or the keystore.
+# Store the real file outside the repository:
+# E:/Developer/signingbackup/SNEK/key.properties
+# Or set SNEK_SIGNING_PROPERTIES to its absolute path.
+# storeFile is relative to this properties file, or an absolute path.
 storePassword=REPLACE_WITH_KEYSTORE_PASSWORD
 keyPassword=REPLACE_WITH_KEY_PASSWORD
 keyAlias=snek-upload
-storeFile=app/upload-keystore.jks
+storeFile=snek-upload.jks
